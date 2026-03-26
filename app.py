@@ -1,3 +1,7 @@
+import os
+
+if not os.path.exists("static/uploads"):
+    os.makedirs("static/uploads")
 from flask import Flask, render_template, request, redirect, session
 import sqlite3, os
 from werkzeug.utils import secure_filename
