@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuickLearn+</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/leaderboard">🏆 Leaderboard</a>
+        <a href="/dashboard">📤 Upload</a>
+        <a href="/login">🔐 Login</a>
+    </div>
+
+    <!-- Title -->
+    <h1>📚 QuickLearn+ Notes</h1>
+    <p style="margin-bottom: 15px; color: gray;">
+        Find and share academic notes easily 🚀
+    </p>
+
+    <!-- Search Bar -->
+    <form action="/search" class="card">
+        <input name="q" placeholder="🔍 Search notes by title..." required>
+        <button>Search</button>
+    </form>
+
+    <!-- Notes Section -->
+    <h2 style="margin-top: 20px;">All Notes</h2>
+
+    {% if notes|length == 0 %}
+        <p style="margin-top: 10px;">No notes available 😔</p>
+    {% endif %}
+
+    <ul>
+    {% for note in notes %}
+        <li class="card">
+
+            <!-- Title -->
+            <h3>{{note.title}}</h3>
+
+            <!-- Subject -->
+            <p><b>📘 Subject:</b> {{note.subject}}</p>
+
+            <!-- Actions -->
+            <div style="margin-top: 10px;">
+
+                <!-- View -->
+                <a href="{{note.file}}" target="_blank">📂 View</a>
+
+                <!-- Upvotes -->
+                <span class="upvote">👍 {{note.upvotes}}</span>
+
+                <!-- Upvote Button -->
+                <a href="/upvote/{{note.id}}">⬆️ Upvote</a>
+
+            </div>
+
+        </li>
+    {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>

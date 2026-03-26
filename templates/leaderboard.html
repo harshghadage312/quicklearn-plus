@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard - QuickLearn+</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/leaderboard">🏆 Leaderboard</a>
+        <a href="/dashboard">📤 Upload</a>
+        <a href="/login">🔐 Login</a>
+    </div>
+
+    <!-- Title -->
+    <h1>🏆 Top Notes</h1>
+    <p style="color: gray; margin-bottom: 15px;">
+        Most upvoted notes by students 🔥
+    </p>
+
+    <!-- Notes -->
+    <ul>
+
+    {% if notes|length == 0 %}
+        <p>No top notes yet 😔</p>
+    {% endif %}
+
+    {% for note in notes %}
+        <li class="card">
+
+            <h3>{{note.title}}</h3>
+
+            <p><b>📘 Subject:</b> {{note.subject}}</p>
+
+            <div style="margin-top: 10px;">
+                <span class="upvote">👍 {{note.upvotes}}</span>
+                <a href="{{note.file}}" target="_blank">📂 View</a>
+            </div>
+
+        </li>
+    {% endfor %}
+
+    </ul>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - QuickLearn+</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/leaderboard">🏆 Leaderboard</a>
+        <a href="/dashboard">📤 Dashboard</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+
+    <!-- Title -->
+    <h1>📤 Your Dashboard</h1>
+    <p style="color: gray; margin-bottom: 15px;">
+        Upload and manage your notes 🚀
+    </p>
+
+    <!-- Upload Section -->
+    <div class="card">
+        <h2>📂 Upload New Note</h2>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+            <input name="title" placeholder="Title" required>
+            <input name="subject" placeholder="Subject" required>
+            <input type="file" name="file" required>
+
+            <button style="margin-top: 10px;">Upload</button>
+
+        </form>
+    </div>
+
+    <!-- Your Notes -->
+    <h2 style="margin-top: 20px;">📚 Your Uploaded Notes</h2>
+
+    {% if notes|length == 0 %}
+        <p>No notes uploaded yet 😔</p>
+    {% endif %}
+
+    <ul>
+    {% for note in notes %}
+        <li class="card">
+
+            <h3>{{note.title}}</h3>
+            <p><b>📘 Subject:</b> {{note.subject}}</p>
+
+            <div style="margin-top: 10px;">
+                <a href="{{note.file}}" target="_blank">📂 View</a>
+                <span class="upvote">👍 {{note.upvotes}}</span>
+            </div>
+
+        </li>
+    {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>

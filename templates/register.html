@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - QuickLearn+</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/leaderboard">🏆 Leaderboard</a>
+        <a href="/login">🔐 Login</a>
+    </div>
+
+    <!-- Register Card -->
+    <div class="card" style="max-width: 400px; margin: auto; margin-top: 40px;">
+
+        <h2 style="text-align: center;">📝 Create Account</h2>
+        <p style="text-align: center; color: gray; margin-bottom: 15px;">
+            Join QuickLearn+ 🚀
+        </p>
+
+        <form method="POST">
+
+            <input name="username" placeholder="Username" required>
+            <input name="password" type="password" placeholder="Password" required>
+
+            <button style="width: 100%; margin-top: 10px;">Register</button>
+
+        </form>
+
+        <p style="text-align: center; margin-top: 15px;">
+            Already have an account?  
+            <a href="/login">Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
